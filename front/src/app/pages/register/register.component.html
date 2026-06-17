@@ -1,25 +1,104 @@
 <div class="register" fxLayout="row" fxLayoutAlign="center center">
-    <mat-card>
-        <mat-card-header fxLayoutAlign="center center">
-            <mat-card-title>Register</mat-card-title>
-        </mat-card-header>
-        <form class="register-form" [formGroup]="form" (ngSubmit)="submit()">
-            <mat-card-content fxLayout="column">
-                <mat-form-field fxFlex>
-                    <input matInput placeholder="First name" formControlName="firstName">
-                </mat-form-field>
-                <mat-form-field fxFlex>
-                    <input matInput placeholder="Last name" formControlName="lastName">
-                </mat-form-field>
-                <mat-form-field fxFlex>
-                    <input matInput placeholder="Email" formControlName="email">
-                </mat-form-field>
-                <mat-form-field fxFlex>
-                    <input matInput placeholder="Password" formControlName="password">
-                </mat-form-field>
-            </mat-card-content>
-            <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Submit</button>
-            <span *ngIf="onError" class="error ml2">An error occurred</span>
-        </form>
-    </mat-card>
+  <mat-card>
+    <mat-card-header fxLayoutAlign="center center">
+      <mat-card-title>Register</mat-card-title>
+    </mat-card-header>
+    
+    <form class="register-form" [formGroup]="form" (ngSubmit)="submit()">
+      <mat-card-content fxLayout="column">
+        
+        <!--  First name -->
+        <mat-form-field fxFlex>
+          <mat-label>First name</mat-label>
+          <input matInput placeholder="First name" formControlName="firstName">
+          
+          @if (firstName?.hasError('required') && firstName?.touched) {
+            <mat-error>First name is required</mat-error>
+          }
+          @if (firstName?.hasError('minlength') && firstName?.touched) {
+            <mat-error>First name must be at least 3 characters</mat-error>
+          }
+          @if (firstName?.hasError('maxlength') && firstName?.touched) {
+            <mat-error>First name must not exceed 20 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <!--  Last name -->
+        <mat-form-field fxFlex>
+          <mat-label>Last name</mat-label>
+          <input matInput placeholder="Last name" formControlName="lastName">
+          
+          @if (lastName?.hasError('required') && lastName?.touched) {
+            <mat-error>Last name is required</mat-error>
+          }
+          @if (lastName?.hasError('minlength') && lastName?.touched) {
+            <mat-error>Last name must be at least 3 characters</mat-error>
+          }
+          @if (lastName?.hasError('maxlength') && lastName?.touched) {
+            <mat-error>Last name must not exceed 20 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <!--  Email -->
+        <mat-form-field fxFlex>
+          <mat-label>Email</mat-label>
+          <input matInput placeholder="Email" formControlName="email" type="email">
+          
+          @if (email?.hasError('required') && email?.touched) {
+            <mat-error>Email is required</mat-error>
+          }
+          @if (email?.hasError('email') && email?.touched) {
+            <mat-error>Please enter a valid email address</mat-error>
+          }
+        </mat-form-field>
+
+        <!--  Password -->
+        <mat-form-field fxFlex>
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" placeholder="Password" formControlName="password">
+          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          
+          @if (password?.hasError('required') && password?.touched) {
+            <mat-error>Password is required</mat-error>
+          }
+          @if (password?.hasError('minlength') && password?.touched) {
+            <mat-error>Password must be at least 6 characters</mat-error>
+          }
+          @if (password?.hasError('maxlength') && password?.touched) {
+            <mat-error>Password must not exceed 40 characters</mat-error>
+          }
+        </mat-form-field>
+
+        <!--  Confirm Password -->
+        <mat-form-field fxFlex>
+          <mat-label>Confirm password</mat-label>
+          <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" placeholder="Confirm password" formControlName="confirmPassword">
+          <button mat-icon-button matSuffix (click)="hideConfirmPassword = !hideConfirmPassword" type="button">
+            <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          
+          @if (confirmPassword?.hasError('required') && confirmPassword?.touched) {
+            <mat-error>Please confirm your password</mat-error>
+          }
+        </mat-form-field>
+
+        <!--  Password mismatch error (appliqué sur le groupe) -->
+        @if (hasPasswordMismatch()) {
+          <mat-error class="mb2">Passwords do not match</mat-error>
+        }
+        
+      </mat-card-content>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        Submit
+      </button>
+      
+      @if (onError) {
+        <span class="error ml2">An error occurred</span>
+      }
+      
+    </form>
+  </mat-card>
 </div>

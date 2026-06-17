@@ -1,10 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
-import {Router, RouterModule, RouterOutlet} from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { Observable } from 'rxjs';
-import { AuthService } from './core/service/auth.service';
 import { SessionService } from './core/service/session.service';
-import {CommonModule} from "@angular/common";
-import {MaterialModule} from "./shared/material.module";
+import { CommonModule } from "@angular/common";
+import { MaterialModule } from "./shared/material.module";
 
 @Component({
   selector: 'app-root',
@@ -13,16 +12,17 @@ import {MaterialModule} from "./shared/material.module";
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  private authService = inject(AuthService);
   private router = inject(Router);
   private sessionService = inject(SessionService);
 
+  //  Typage du retour : Observable<boolean>
   public $isLogged(): Observable<boolean> {
     return this.sessionService.$isLogged();
   }
 
+  //  Typage du retour : void
   public logout(): void {
     this.sessionService.logOut();
-    this.router.navigate([''])
+    this.router.navigate(['']);
   }
 }

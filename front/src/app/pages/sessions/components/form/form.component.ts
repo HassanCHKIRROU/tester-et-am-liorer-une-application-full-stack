@@ -1,11 +1,13 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subject, takeUntil, Observable } from 'rxjs';
 import { SessionService } from '../../../../core/service/session.service';
 import { TeacherService } from '../../../../core/service/teacher.service';
 import { Session } from '../../../../core/models/session.interface';
 import { SessionApiService } from '../../../../core/service/session-api.service';
+import { Teacher } from '../../../../core/models/teacher.interface';
 import { MaterialModule } from "../../../../shared/material.module";
 import { CommonModule } from "@angular/common";
 
@@ -15,7 +17,10 @@ import { CommonModule } from "@angular/common";
   templateUrl: './form.component.html',
   styleUrls: ['./form.component.scss']
 })
-export class FormComponent implements OnInit {
+export class FormComponent implements OnInit, OnDestroy {
+  //  Subject pour gérer le désabonnement
+  private destroy$ = new Subject<void>();
+  
   private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
   private matSnackBar = inject(MatSnackBar);
@@ -24,45 +29,89 @@ export class FormComponent implements OnInit {
   private teacherService = inject(TeacherService);
   private router = inject(Router);
 
-  public onUpdate: boolean = false;
-  public sessionForm: FormGroup | undefined;
-  public teachers$ = this.teacherService.all();
-  private id: string | undefined;
+  public onUpdate = false;
+  public sessionForm!: FormGroup;
+  public teachers$: Observable<Teacher[]> = this.teacherService.all();
+  private id: string | null = null;
 
   ngOnInit(): void {
-    if (!this.sessionService.sessionInformation!.admin) {
+    //  Vérification des droits admin
+    if (!this.sessionService.sessionInformation?.admin) {
       this.router.navigate(['/sessions']);
+      return;
     }
-    const url = this.router.url;
-    if (url.includes('update')) {
+
+    //  Détection du mode update
+    this.id = this.route.snapshot.paramMap.get('id');
+    if (this.id) {
       this.onUpdate = true;
-      this.id = this.route.snapshot.paramMap.get('id')!;
+      //  Ajout de takeUntil pour le désabonnement
       this.sessionApiService
         .detail(this.id)
-        .subscribe((session: Session) => this.initForm(session));
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (session: Session): void => {
+            this.initForm(session);
+          },
+          error: (error: Error): void => {
+            console.error('Error fetching session for update:', error);
+            this.matSnackBar.open('Error loading session', 'Close', { duration: 3000 });
+            this.router.navigate(['sessions']);
+          }
+        });
     } else {
       this.initForm();
     }
   }
 
+  //  Méthode ngOnDestroy pour nettoyer les subscriptions
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   public submit(): void {
-    const session = this.sessionForm?.value as Session;
+    if (this.sessionForm.invalid) {
+      return;
+    }
+
+    const session = this.sessionForm.value as Session;
 
     if (!this.onUpdate) {
+      //  Ajout de takeUntil pour le désabonnement
       this.sessionApiService
         .create(session)
-        .subscribe((_: Session) => this.exitPage('Session created !'));
-    } else {
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (): void => {
+            this.exitPage('Session created !');
+          },
+          error: (error: Error): void => {
+            console.error('Error creating session:', error);
+            this.matSnackBar.open('Error creating session', 'Close', { duration: 3000 });
+          }
+        });
+    } else if (this.id) {
+      //  Ajout de takeUntil pour le désabonnement
       this.sessionApiService
-        .update(this.id!, session)
-        .subscribe((_: Session) => this.exitPage('Session updated !'));
+        .update(this.id, session)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (): void => {
+            this.exitPage('Session updated !');
+          },
+          error: (error: Error): void => {
+            console.error('Error updating session:', error);
+            this.matSnackBar.open('Error updating session', 'Close', { duration: 3000 });
+          }
+        });
     }
   }
 
   private initForm(session?: Session): void {
     this.sessionForm = this.fb.group({
       name: [
-        session ? session.name : '',
+        session?.name ?? '',
         [Validators.required]
       ],
       date: [
@@ -70,14 +119,14 @@ export class FormComponent implements OnInit {
         [Validators.required]
       ],
       teacher_id: [
-        session ? session.teacher_id : '',
+        session?.teacher_id ?? '',
         [Validators.required]
       ],
       description: [
-        session ? session.description : '',
+        session?.description ?? '',
         [
           Validators.required,
-          Validators.max(2000)
+          Validators.maxLength(2000)
         ]
       ],
     });
