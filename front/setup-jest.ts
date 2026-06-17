@@ -1,4 +1,8 @@
-import 'jest-preset-angular/setup-jest';
+
+import { jest } from '@jest/globals';
+import { setupZoneTestEnv } from 'jest-preset-angular/setup-env/zone';
+
+setupZoneTestEnv();
 
 /* global mocks for jsdom */
 const mock = () => {
@@ -26,5 +30,31 @@ Object.defineProperty(document.body.style, 'transform', {
   },
 });
 
-/* output shorter and more meaningful Zone error stack traces */
+// Utiliser jest.fn() sans erreur
+Object.defineProperty(window, 'history', {
+  value: {
+    back: jest.fn(),
+    forward: jest.fn(),
+    go: jest.fn(),
+    pushState: jest.fn(),
+    replaceState: jest.fn()
+  },
+  writable: true
+});
+
+Object.defineProperty(window, 'confirm', {
+  value: jest.fn().mockReturnValue(true),
+  writable: true
+});
+
+Object.defineProperty(window, 'alert', {
+  value: jest.fn(),
+  writable: true
+});
+
+Object.defineProperty(window, 'scrollTo', {
+  value: jest.fn(),
+  writable: true
+});
+
 // Error.stackTraceLimit = 2;

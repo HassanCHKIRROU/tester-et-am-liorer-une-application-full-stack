@@ -21,7 +21,7 @@ export class SessionApiService {
     return this.httpClient.get<Session>(`${this.pathService}/${id}`);
   }
 
-  // Correction : Typage du retour avec Observable<void>
+  // Typage du retour avec Observable<void>
   public delete(id: string): Observable<void> {
     return this.httpClient.delete<void>(`${this.pathService}/${id}`);
   }

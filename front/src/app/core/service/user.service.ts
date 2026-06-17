@@ -16,7 +16,7 @@ export class UserService {
     return this.httpClient.get<User>(`${this.pathService}/${id}`);
   }
 
-  //  Correction : Typage du retour avec Observable<void>
+  //  Typage du retour avec Observable<void>
   public delete(id: string): Observable<void> {
     return this.httpClient.delete<void>(`${this.pathService}/${id}`);
   }
