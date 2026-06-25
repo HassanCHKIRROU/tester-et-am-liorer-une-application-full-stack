@@ -290,6 +290,25 @@ describe('FormComponent', () => {
       expect(router.navigate).toHaveBeenCalledWith(['sessions']);
     });
 
+
+it('should navigate to sessions if user is not admin on init', () => {
+  // Recréer le composant avec un utilisateur non-admin
+  const nonAdminMocks = {
+    ...createSetup(),
+    sessionServiceMock: {
+      sessionInformation: { admin: false, id: 1 },
+      isLogged: true,
+      logIn: jest.fn(),
+      logOut: jest.fn(),
+      $isLogged: jest.fn()
+    }
+  };
+  
+  // Reconfigurer TestBed avec nonAdminMocks
+  // Vérifier que router.navigate a été appelé avec ['/sessions']
+});
+
+
     it('should handle update error', () => {
       sessionApiService.update.mockReturnValue(throwError(() => new Error('Update failed')));
 

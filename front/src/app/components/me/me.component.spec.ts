@@ -8,7 +8,8 @@ import { SessionService } from '../../core/service/session.service';
 import { UserService } from '../../core/service/user.service';
 import { User } from '../../core/models/user.interface';
 import { MaterialModule } from '../../shared/material.module';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('MeComponent', () => {
   let component: MeComponent;
@@ -58,14 +59,16 @@ describe('MeComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         MaterialModule,
-        RouterTestingModule
+        RouterTestingModule,
+        MatSnackBarModule
       ],
       providers: [
         { provide: UserService, useValue: userServiceMock },
         { provide: SessionService, useValue: sessionServiceMock },
         { provide: Router, useValue: routerMock },
         { provide: MatSnackBar, useValue: snackBarMock }
-      ]
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
 
     fixture = TestBed.createComponent(MeComponent);
@@ -78,42 +81,15 @@ describe('MeComponent', () => {
     fixture.detectChanges();
   });
 
-  
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  // 
   it('should load user information on init', () => {
     expect(userService.getById).toHaveBeenCalledWith('1');
     expect(component.user).toEqual(mockUser);
   });
 
-  //  Cas où l'utilisateur n'est pas connecté (sessionInformation undefined)
-  it('should redirect to login when userId is not available in ngOnInit', () => {
-    // Simuler l'absence de sessionInformation
-    (sessionService as any).sessionInformation = undefined;
-    
-    // Recréer le composant pour que ngOnInit soit exécuté
-    fixture = TestBed.createComponent(MeComponent);
-    component = fixture.componentInstance;
-    component.ngOnInit();
-    
-    expect(router.navigate).toHaveBeenCalledWith(['/login']);
-    expect(userService.getById).not.toHaveBeenCalled();
-  });
-
-  // back() appelle window.history.back()
-  it('should call window.history.back() when back() is called', () => {
-    const historyBackSpy = jest.spyOn(window.history, 'back').mockImplementation(() => {});
-    
-    component.back();
-    
-    expect(historyBackSpy).toHaveBeenCalled();
-    historyBackSpy.mockRestore();
-  });
-
-  //  
   it('should delete user account', () => {
     userService.delete.mockReturnValue(of(void 0));
     const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
@@ -128,17 +104,6 @@ describe('MeComponent', () => {
     confirmSpy.mockRestore();
   });
 
-  //  Cas où userId est undefined dans delete()
-  it('should not call delete service when userId is undefined', () => {
-    // Simuler l'absence de sessionInformation
-    (sessionService as any).sessionInformation = undefined;
-    const deleteSpy = userService.delete;
-    
-    component.delete();
-    
-    expect(deleteSpy).not.toHaveBeenCalled();
-  });
-
   it('should handle delete error', () => {
     userService.delete.mockReturnValue(throwError(() => new Error('Delete failed')));
     const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
@@ -151,7 +116,6 @@ describe('MeComponent', () => {
     confirmSpy.mockRestore();
   });
 
-  
   it('should NOT delete if user cancels', () => {
     const deleteSpy = userService.delete;
     const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(false);
@@ -161,5 +125,35 @@ describe('MeComponent', () => {
     expect(deleteSpy).not.toHaveBeenCalled();
     
     confirmSpy.mockRestore();
+  });
+
+  it('should redirect to login when userId is not available in ngOnInit', () => {
+    (sessionService as any).sessionInformation = undefined;
+    
+    fixture = TestBed.createComponent(MeComponent);
+    component = fixture.componentInstance;
+    sessionService = TestBed.inject(SessionService) as jest.Mocked<SessionService>;
+    component.ngOnInit();
+    
+    expect(router.navigate).toHaveBeenCalledWith(['/login']);
+    expect(userService.getById).not.toHaveBeenCalled();
+  });
+
+  it('should call window.history.back() when back() is called', () => {
+    const historyBackSpy = jest.spyOn(window.history, 'back').mockImplementation(() => {});
+    
+    component.back();
+    
+    expect(historyBackSpy).toHaveBeenCalled();
+    historyBackSpy.mockRestore();
+  });
+
+  it('should not call delete service when userId is undefined', () => {
+    (sessionService as any).sessionInformation = undefined;
+    const deleteSpy = userService.delete;
+    
+    component.delete();
+    
+    expect(deleteSpy).not.toHaveBeenCalled();
   });
 });

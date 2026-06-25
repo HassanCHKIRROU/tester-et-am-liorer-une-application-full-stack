@@ -255,6 +255,32 @@ describe('DetailComponent', () => {
     });
   });
 
+
+it('should handle error when fetching session fails', () => {
+  sessionApiService.detail.mockReturnValue(throwError(() => new Error('Fetch failed')));
+  component['fetchSession']();
+  expect(snackBar.open).toHaveBeenCalledWith('Error loading session details', 'Close', { duration: 3000 });
+});
+
+it('should handle participate error', () => {
+  sessionApiService.participate.mockReturnValue(throwError(() => new Error('Participate failed')));
+  component.participate();
+  expect(snackBar.open).toHaveBeenCalledWith('Error participating in session', 'Close', { duration: 3000 });
+});
+
+it('should handle unparticipate error', () => {
+  sessionApiService.unParticipate.mockReturnValue(throwError(() => new Error('Unparticipate failed')));
+  component.unParticipate();
+  expect(snackBar.open).toHaveBeenCalledWith('Error leaving session', 'Close', { duration: 3000 });
+});
+
+it('should unsubscribe on destroy', () => {
+  const destroySpy = jest.spyOn(component['destroy$'], 'next');
+  component.ngOnDestroy();
+  expect(destroySpy).toHaveBeenCalled();
+});
+
+
   //  back() appelle window.history.back()
   it('should call window.history.back() when back() is called', () => {
     // Créer un composant avec un ID valide
