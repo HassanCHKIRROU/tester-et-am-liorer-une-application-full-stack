@@ -35,14 +35,14 @@ public class UserService {
     public void delete(Long id) {
         log.debug("Attempting to delete user with id: {}", id);
         
-        // 1️⃣ Vérification de l'existence
+        //Vérification de l'existence
         User user = this.userRepository.findById(id)
                 .orElseThrow(() -> {
                     log.warn("User not found with id: {}", id);
                     return new ResourceNotFoundException("User", id);
                 });
 
-        // 2️⃣ Vérification de l'autorisation
+        //Vérification de l'autorisation
         UserDetails userDetails = (UserDetails) SecurityContextHolder
                 .getContext()
                 .getAuthentication()
@@ -53,7 +53,7 @@ public class UserService {
             throw new UnauthorizedException("You can only delete your own account");
         }
 
-        // 3️⃣ Suppression
+        //  Suppression
         this.userRepository.deleteById(id);
         log.info("User deleted successfully: {}", user.getEmail());
     }
@@ -98,7 +98,7 @@ public class UserService {
     }
 
     /**
-     * ✅ NOUVELLE MÉTHODE : Crée un nouvel utilisateur avec vérification
+     * Crée un nouvel utilisateur avec vérification
      * @param email Email de l'utilisateur
      * @param lastName Nom de famille
      * @param firstName Prénom
@@ -131,7 +131,7 @@ public class UserService {
     }
 
     /**
-     * ✅ NOUVELLE MÉTHODE : Récupère le statut admin d'un utilisateur
+     *  Récupère le statut admin d'un utilisateur
      * @param email Email de l'utilisateur
      * @return true si l'utilisateur est admin, false sinon
      */
@@ -143,7 +143,7 @@ public class UserService {
     }
 
     /**
-     * ✅ NOUVELLE MÉTHODE : Vérifie si l'utilisateur connecté peut supprimer un compte
+     *  Vérifie si l'utilisateur connecté peut supprimer un compte
      * @param userId L'ID de l'utilisateur à supprimer
      * @throws UnauthorizedException Si non autorisé
      */

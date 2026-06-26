@@ -28,7 +28,7 @@ public class SessionController {
     @GetMapping("/{id}")
     public ResponseEntity<SessionDto> findById(@PathVariable("id") String id) {
         Long sessionId = parseId(id);
-        // ✅ Le Service gère déjà la vérification d'existence
+        //  Le Service gère déjà la vérification d'existence
         Session session = this.sessionService.getById(sessionId);
         return ResponseEntity.ok(this.sessionMapper.toDto(session));
     }
@@ -52,7 +52,7 @@ public class SessionController {
             @PathVariable("id") String id, 
             @Valid @RequestBody SessionDto sessionDto) {
         Long sessionId = parseId(id);
-        // ✅ Le Service gère déjà la vérification d'existence
+        //  Le Service gère déjà la vérification d'existence
         Session session = this.sessionService.update(sessionId, this.sessionMapper.toEntity(sessionDto));
         return ResponseEntity.ok(this.sessionMapper.toDto(session));
     }
@@ -60,7 +60,7 @@ public class SessionController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable("id") String id) {
         Long sessionId = parseId(id);
-        // ✅ Le Service gère déjà la vérification d'existence
+        //  Le Service gère déjà la vérification d'existence
         this.sessionService.delete(sessionId);
         return ResponseEntity.ok().build();
     }
@@ -71,7 +71,7 @@ public class SessionController {
             @PathVariable("userId") String userId) {
         Long sessionId = parseId(id);
         Long userIdLong = parseId(userId);
-        // ✅ Le Service gère toute la logique métier
+        //  Le Service gère toute la logique métier
         this.sessionService.participate(sessionId, userIdLong);
         return ResponseEntity.ok().build();
     }
@@ -82,7 +82,7 @@ public class SessionController {
             @PathVariable("userId") String userId) {
         Long sessionId = parseId(id);
         Long userIdLong = parseId(userId);
-        // ✅ Le Service gère toute la logique métier
+        //  Le Service gère toute la logique métier
         this.sessionService.noLongerParticipate(sessionId, userIdLong);
         return ResponseEntity.ok().build();
     }

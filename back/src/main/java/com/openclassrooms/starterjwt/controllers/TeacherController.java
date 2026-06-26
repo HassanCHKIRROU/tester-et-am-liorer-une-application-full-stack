@@ -27,7 +27,7 @@ public class TeacherController {
     @GetMapping("/{id}")
     public ResponseEntity<TeacherDto> findById(@PathVariable("id") String id) {
         Long teacherId = parseId(id);
-        // ✅ Le Service gère déjà la vérification d'existence
+        //  Le Service gère déjà la vérification d'existence
         Teacher teacher = this.teacherService.findById(teacherId);
         return ResponseEntity.ok(this.teacherMapper.toDto(teacher));
     }
