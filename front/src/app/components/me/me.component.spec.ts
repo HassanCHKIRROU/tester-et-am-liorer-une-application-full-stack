@@ -81,14 +81,20 @@ describe('MeComponent', () => {
     fixture.detectChanges();
   });
 
+
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+
 
   it('should load user information on init', () => {
     expect(userService.getById).toHaveBeenCalledWith('1');
     expect(component.user).toEqual(mockUser);
   });
+
+
 
   it('should delete user account', () => {
     userService.delete.mockReturnValue(of(void 0));
@@ -104,6 +110,9 @@ describe('MeComponent', () => {
     confirmSpy.mockRestore();
   });
 
+
+
+
   it('should handle delete error', () => {
     userService.delete.mockReturnValue(throwError(() => new Error('Delete failed')));
     const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
@@ -116,6 +125,9 @@ describe('MeComponent', () => {
     confirmSpy.mockRestore();
   });
 
+
+
+
   it('should NOT delete if user cancels', () => {
     const deleteSpy = userService.delete;
     const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(false);
@@ -126,6 +138,9 @@ describe('MeComponent', () => {
     
     confirmSpy.mockRestore();
   });
+
+
+
 
   it('should redirect to login when userId is not available in ngOnInit', () => {
     (sessionService as any).sessionInformation = undefined;
@@ -139,6 +154,9 @@ describe('MeComponent', () => {
     expect(userService.getById).not.toHaveBeenCalled();
   });
 
+
+
+
   it('should call window.history.back() when back() is called', () => {
     const historyBackSpy = jest.spyOn(window.history, 'back').mockImplementation(() => {});
     
@@ -148,6 +166,9 @@ describe('MeComponent', () => {
     historyBackSpy.mockRestore();
   });
 
+
+
+  
   it('should not call delete service when userId is undefined', () => {
     (sessionService as any).sessionInformation = undefined;
     const deleteSpy = userService.delete;

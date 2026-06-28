@@ -17,12 +17,16 @@ import java.util.Date;
 @Slf4j
 @Component
 public class JwtUtils {
+	
+	
     @Value("${oc.app.jwtSecret}")
     private String jwtSecret;
 
     @Value("${oc.app.jwtExpirationMs}")
     private int jwtExpirationMs;
 
+    
+    
     public String generateJwtToken(Authentication authentication) {
 
         UserDetailsImpl userPrincipal = (UserDetailsImpl) authentication.getPrincipal();
@@ -35,10 +39,16 @@ public class JwtUtils {
                 .compact();
     }
 
+    
+    
+    
     public String getUserNameFromJwtToken(String token) {
         return Jwts.parser().setSigningKey(jwtSecret).build().parseClaimsJws(token).getBody().getSubject();
     }
 
+    
+    
+    
     public boolean validateJwtToken(String authToken) {
         try {
             Jwts.parser().setSigningKey(jwtSecret).build().parseClaimsJws(authToken);

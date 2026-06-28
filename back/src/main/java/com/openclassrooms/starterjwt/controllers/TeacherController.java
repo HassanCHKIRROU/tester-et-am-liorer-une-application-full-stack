@@ -15,8 +15,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/teacher")
 public class TeacherController {
+	
     private final TeacherMapper teacherMapper;
     private final TeacherService teacherService;
+    
+    
 
     public TeacherController(TeacherService teacherService,
                              TeacherMapper teacherMapper) {
@@ -24,6 +27,8 @@ public class TeacherController {
         this.teacherService = teacherService;
     }
 
+    
+    
     @GetMapping("/{id}")
     public ResponseEntity<TeacherDto> findById(@PathVariable("id") String id) {
         Long teacherId = parseId(id);
@@ -32,12 +37,16 @@ public class TeacherController {
         return ResponseEntity.ok(this.teacherMapper.toDto(teacher));
     }
 
+    
+    
     @GetMapping
     public ResponseEntity<List<TeacherDto>> findAll() {
         List<Teacher> teachers = this.teacherService.findAll();
         return ResponseEntity.ok(this.teacherMapper.toDto(teachers));
     }
 
+    
+    
     /**
      * Méthode utilitaire pour parser un ID en Long
      * @throws InvalidIdFormatException si l'ID n'est pas un nombre valide

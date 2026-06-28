@@ -28,6 +28,8 @@ describe('LoginComponent', () => {
     admin: false
   };
 
+
+
   beforeEach(async () => {
     const authServiceMock = {
       login: jest.fn()
@@ -65,13 +67,21 @@ describe('LoginComponent', () => {
     fixture.detectChanges();
   });
 
+
+
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
+
+
+
   it('should have invalid form initially', () => {
     expect(component.form.valid).toBeFalsy();
   });
+
+
 
   it('should validate email field', () => {
     const email = component.form.get('email');
@@ -83,6 +93,8 @@ describe('LoginComponent', () => {
     expect(email?.valid).toBeTruthy();
   });
 
+
+
   it('should validate password field', () => {
     const password = component.form.get('password');
     
@@ -92,6 +104,8 @@ describe('LoginComponent', () => {
     password?.setValue('test123');
     expect(password?.valid).toBeTruthy();
   });
+
+
 
   it('should submit form and login successfully', () => {
     authService.login.mockReturnValue(of(mockSessionInfo));
@@ -104,6 +118,9 @@ describe('LoginComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/sessions']);
   });
 
+
+
+  
   it('should handle login error', () => {
     authService.login.mockReturnValue(throwError(() => new Error('Invalid credentials')));
 

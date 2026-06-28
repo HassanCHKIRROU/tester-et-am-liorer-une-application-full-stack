@@ -18,14 +18,21 @@ import java.util.Optional;
 @Slf4j
 @Service
 public class UserService {
+	
+	
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+    
+    
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
+    
+    
+    
     /**
      * Supprime un utilisateur par son ID
      * Vérifie que l'utilisateur existe avant de supprimer
@@ -58,6 +65,11 @@ public class UserService {
         log.info("User deleted successfully: {}", user.getEmail());
     }
 
+    
+    
+    
+    
+    
     /**
      * Récupère un utilisateur par son ID
      * Lance une exception si l'utilisateur n'existe pas
@@ -71,6 +83,10 @@ public class UserService {
                 });
     }
 
+    
+    
+    
+    
     /**
      * Récupère un utilisateur par son email
      * @return Optional contenant l'utilisateur ou vide
@@ -80,6 +96,9 @@ public class UserService {
         return this.userRepository.findByEmail(email);
     }
 
+    
+    
+    
     /**
      * Vérifie si un email existe déjà
      */
@@ -88,6 +107,10 @@ public class UserService {
         return this.userRepository.existsByEmail(email);
     }
 
+    
+    
+    
+    
     /**
      * Sauvegarde un utilisateur
      */
@@ -97,6 +120,10 @@ public class UserService {
         return this.userRepository.save(user);
     }
 
+    
+    
+    
+    
     /**
      * Crée un nouvel utilisateur avec vérification
      * @param email Email de l'utilisateur
@@ -111,25 +138,30 @@ public class UserService {
     public User createUser(String email, String lastName, String firstName, String password, boolean admin) {
         log.info("Creating new user with email: {}", email);
         
-        // 1️⃣ Vérification de l'unicité de l'email
+        // 1️- Vérification de l'unicité de l'email
         if (this.userRepository.existsByEmail(email)) {
             log.warn("Registration failed - Email already taken: {}", email);
             throw new BadRequestException("Email is already taken!");
         }
 
-        // 2️⃣ Encodage du mot de passe
+        // 2️- Encodage du mot de passe
         String encodedPassword = passwordEncoder.encode(password);
 
-        // 3️⃣ Création de l'utilisateur
+        // 3️- Création de l'utilisateur
         User user = new User(email, lastName, firstName, encodedPassword, admin);
         
-        // 4️⃣ Sauvegarde
+        // 4️-Sauvegarde
         User savedUser = this.userRepository.save(user);
         log.info("User created successfully: {}", savedUser.getEmail());
         
         return savedUser;
     }
 
+    
+    
+    
+    
+    
     /**
      *  Récupère le statut admin d'un utilisateur
      * @param email Email de l'utilisateur
@@ -142,6 +174,11 @@ public class UserService {
                 .orElse(false);
     }
 
+    
+    
+    
+    
+    
     /**
      *  Vérifie si l'utilisateur connecté peut supprimer un compte
      * @param userId L'ID de l'utilisateur à supprimer

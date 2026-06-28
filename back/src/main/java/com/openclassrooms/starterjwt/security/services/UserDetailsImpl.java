@@ -15,6 +15,7 @@ import java.util.Objects;
 @AllArgsConstructor
 @Getter
 public class UserDetailsImpl implements UserDetails {
+	
     private static final long serialVersionUID = 1L;
 
     private Long id;
@@ -34,26 +35,32 @@ public class UserDetailsImpl implements UserDetails {
         return new HashSet<GrantedAuthority>();
     }
 
+    
+    
     @Override
     public boolean isAccountNonExpired() {
         return true;
     }
 
+    
     @Override
     public boolean isAccountNonLocked() {
         return true;
     }
 
+    
     @Override
     public boolean isCredentialsNonExpired() {
         return true;
     }
 
+    
     @Override
     public boolean isEnabled() {
         return true;
     }
 
+    
     @Override
     public boolean equals(Object o) {
         if (this == o)

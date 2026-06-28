@@ -7,6 +7,7 @@ describe('NotFoundComponent', () => {
   let component: NotFoundComponent;
   let fixture: ComponentFixture<NotFoundComponent>;
 
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NotFoundComponent]
@@ -17,6 +18,8 @@ describe('NotFoundComponent', () => {
     fixture.detectChanges();
   });
 
+
+  
   it('should create', () => {
     expect(component).toBeTruthy();
   });

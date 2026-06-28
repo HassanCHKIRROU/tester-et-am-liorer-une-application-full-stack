@@ -43,9 +43,15 @@ describe('AppComponent', () => {
     fixture.detectChanges();
   });
 
+
+
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+
+
 
   it('should return isLogged observable', () => {
     const isLogged$ = component.$isLogged();
@@ -55,6 +61,9 @@ describe('AppComponent', () => {
     expect(sessionService.$isLogged).toHaveBeenCalled();
   });
 
+
+
+
   it('should logout user', () => {
     component.logout();
 
@@ -62,6 +71,9 @@ describe('AppComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['']);
   });
 
+
+
+  
   it('should navigate to home after logout', () => {
     component.logout();
 

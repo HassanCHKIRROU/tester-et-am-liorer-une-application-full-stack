@@ -38,6 +38,8 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
 
+    
+    
     /**
      * Gère les exceptions de mauvaise requête (HTTP 400)
      */
@@ -57,6 +59,9 @@ public class GlobalExceptionHandler {
         
         return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
     }
+    
+    
+    
 
     /**
      * Gère les IDs invalides (NumberFormatException) (HTTP 400)
@@ -78,6 +83,9 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
     }
 
+    
+    
+    
     /**
      * Gère les erreurs de validation des DTOs (HTTP 400)
      */
@@ -103,6 +111,10 @@ public class GlobalExceptionHandler {
         
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
+    
+    
+    
+    
 
     /**
      * Gère les NumberFormatException (HTTP 400)
@@ -124,6 +136,10 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
     }
 
+    
+    
+    
+    
     /**
      * Gère toutes les autres exceptions (HTTP 500)
      */

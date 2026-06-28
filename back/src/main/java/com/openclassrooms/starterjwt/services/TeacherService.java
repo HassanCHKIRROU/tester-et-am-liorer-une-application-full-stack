@@ -11,12 +11,19 @@ import java.util.List;
 @Slf4j
 @Service
 public class TeacherService {
+	
+	
     private final TeacherRepository teacherRepository;
 
+    
+    
     public TeacherService(TeacherRepository teacherRepository) {
         this.teacherRepository = teacherRepository;
     }
 
+    
+    
+    
     /**
      * Récupère tous les enseignants
      */
@@ -25,8 +32,12 @@ public class TeacherService {
         return this.teacherRepository.findAll();
     }
 
+    
+    
+    
+    
     /**
-     * ✅ NOUVELLE MÉTHODE : Récupère un enseignant avec vérification d'existence
+     *  Récupère un enseignant avec vérification d'existence
      */
     public Teacher findById(Long id) {
         log.debug("Finding teacher by id: {}", id);
@@ -37,8 +48,12 @@ public class TeacherService {
                 });
     }
 
+    
+    
+    
+    
     /**
-     * ✅ NOUVELLE MÉTHODE : Vérifie si un enseignant existe
+     * Vérifie si un enseignant existe
      */
     public boolean existsById(Long id) {
         return this.teacherRepository.existsById(id);

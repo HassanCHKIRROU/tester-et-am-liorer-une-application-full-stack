@@ -16,8 +16,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/session")
 public class SessionController {
+	
     private final SessionMapper sessionMapper;
     private final SessionService sessionService;
+    
+    
 
     public SessionController(SessionService sessionService,
                              SessionMapper sessionMapper) {
@@ -25,6 +28,9 @@ public class SessionController {
         this.sessionService = sessionService;
     }
 
+    
+    
+    
     @GetMapping("/{id}")
     public ResponseEntity<SessionDto> findById(@PathVariable("id") String id) {
         Long sessionId = parseId(id);
@@ -33,12 +39,16 @@ public class SessionController {
         return ResponseEntity.ok(this.sessionMapper.toDto(session));
     }
 
+    
+    
     @GetMapping
     public ResponseEntity<List<SessionDto>> findAll() {
         List<Session> sessions = this.sessionService.findAll();
         return ResponseEntity.ok(this.sessionMapper.toDto(sessions));
     }
 
+    
+    
     @PostMapping
     public ResponseEntity<SessionDto> create(@Valid @RequestBody SessionDto sessionDto) {
         log.info("Creating session: {}", sessionDto);
@@ -47,6 +57,8 @@ public class SessionController {
         return ResponseEntity.ok(this.sessionMapper.toDto(session));
     }
 
+    
+    
     @PutMapping("/{id}")
     public ResponseEntity<SessionDto> update(
             @PathVariable("id") String id, 
@@ -57,6 +69,8 @@ public class SessionController {
         return ResponseEntity.ok(this.sessionMapper.toDto(session));
     }
 
+    
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable("id") String id) {
         Long sessionId = parseId(id);
@@ -65,6 +79,8 @@ public class SessionController {
         return ResponseEntity.ok().build();
     }
 
+    
+    
     @PostMapping("/{id}/participate/{userId}")
     public ResponseEntity<Void> participate(
             @PathVariable("id") String id, 
@@ -76,6 +92,8 @@ public class SessionController {
         return ResponseEntity.ok().build();
     }
 
+    
+    
     @DeleteMapping("/{id}/participate/{userId}")
     public ResponseEntity<Void> noLongerParticipate(
             @PathVariable("id") String id, 
@@ -87,6 +105,8 @@ public class SessionController {
         return ResponseEntity.ok().build();
     }
 
+    
+    
     /**
      * Méthode utilitaire pour parser un ID en Long
      * @throws InvalidIdFormatException si l'ID n'est pas un nombre valide

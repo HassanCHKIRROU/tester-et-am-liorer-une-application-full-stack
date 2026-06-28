@@ -54,13 +54,22 @@ describe('RegisterComponent', () => {
     fixture.detectChanges();
   });
 
+
+
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
+
+
+
   it('should have invalid form initially', () => {
     expect(component.form.valid).toBeFalsy();
   });
+
+
+
 
   it('should validate password match', () => {
     const form = component.form;
@@ -75,6 +84,9 @@ describe('RegisterComponent', () => {
     
     expect(form.hasError('passwordMismatch')).toBeTruthy();
   });
+
+
+
 
   it('should submit form and register successfully', () => {
     authService.register.mockReturnValue(of(void 0));
@@ -93,6 +105,9 @@ describe('RegisterComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/login']);
   });
 
+
+
+
   it('should handle registration error', () => {
     authService.register.mockReturnValue(throwError(() => new Error('Email already taken')));
 
@@ -109,6 +124,9 @@ describe('RegisterComponent', () => {
     expect(component.onError).toBe(true);
   });
 
+
+
+
   it('should NOT submit if form is invalid', () => {
     component.form.setValue({
       email: '',
@@ -123,6 +141,9 @@ describe('RegisterComponent', () => {
     expect(authService.register).not.toHaveBeenCalled();
   });
 
+
+
+
   it('should return form controls via getters', () => {
     expect(component.firstName).toBe(component.form.get('firstName'));
     expect(component.lastName).toBe(component.form.get('lastName'));
@@ -130,6 +151,9 @@ describe('RegisterComponent', () => {
     expect(component.password).toBe(component.form.get('password'));
     expect(component.confirmPassword).toBe(component.form.get('confirmPassword'));
   });
+
+
+
 
   it('should return false from hasPasswordMismatch when confirmPassword is not touched', () => {
     const form = component.form;
@@ -144,6 +168,10 @@ describe('RegisterComponent', () => {
     
     expect(component.hasPasswordMismatch()).toBe(false);
   });
+
+
+
+
 
   it('should return true from hasPasswordMismatch when confirmPassword is touched and mismatch', () => {
     const form = component.form;
@@ -161,6 +189,9 @@ describe('RegisterComponent', () => {
     expect(component.hasPasswordMismatch()).toBe(true);
   });
 
+
+
+
   it('should return false from hasPasswordMismatch when passwords match', () => {
     const form = component.form;
     
@@ -177,11 +208,16 @@ describe('RegisterComponent', () => {
     expect(component.hasPasswordMismatch()).toBe(false);
   });
 
+
+
+
   it('should toggle password visibility', () => {
     expect(component.hidePassword).toBe(true);
     component.hidePassword = !component.hidePassword;
     expect(component.hidePassword).toBe(false);
   });
+
+
 
 
 it('should handle network error during registration', () => {
@@ -200,6 +236,10 @@ it('should handle network error during registration', () => {
   expect(snackBar.open).toHaveBeenCalledWith('Registration failed. Please try again.', 'Close', { duration: 3000 });
 });
 
+
+
+
+
 it('should NOT submit if form is invalid', () => {
   component.form.setValue({
     email: '',
@@ -213,11 +253,16 @@ it('should NOT submit if form is invalid', () => {
   expect(authService.register).not.toHaveBeenCalled();
 });
 
+
+
+
 it('should unsubscribe on destroy', () => {
   const destroySpy = jest.spyOn(component['destroy$'], 'next');
   component.ngOnDestroy();
   expect(destroySpy).toHaveBeenCalled();
 });
+
+
 
 
   it('should toggle confirm password visibility', () => {

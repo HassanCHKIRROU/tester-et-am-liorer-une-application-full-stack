@@ -98,6 +98,7 @@ export class RegisterComponent implements OnDestroy {
     return this.form.get('confirmPassword');
   }
 
+  
   //  Méthode pour vérifier l'erreur de correspondance des mots de passe
   public hasPasswordMismatch(): boolean {
     return this.form.hasError('passwordMismatch') && this.confirmPassword?.touched === true;

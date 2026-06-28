@@ -6,6 +6,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class JwtResponse {
+	
     private String token;
     private String type = "Bearer";
     private Long id;
@@ -15,6 +16,8 @@ public class JwtResponse {
 
     private Boolean admin;
 
+    
+    
     public JwtResponse(String accessToken, Long id, String username, String firstName, String lastName, Boolean admin) {
         this.token = accessToken;
         this.id = id;

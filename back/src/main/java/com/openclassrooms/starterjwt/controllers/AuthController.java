@@ -41,7 +41,7 @@ public class AuthController {
     public ResponseEntity<JwtResponse> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
         log.info("Login attempt for user: {}", loginRequest.getEmail());
 
-        // ✅ Traitement de sécurité (reste dans le Controller)
+        //  Traitement de sécurité (reste dans le Controller)
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         loginRequest.getEmail(), 
@@ -53,7 +53,7 @@ public class AuthController {
         String jwt = jwtUtils.generateJwtToken(authentication);
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
-        // ✅ Appel au Service pour vérifier le statut admin
+        // Appel au Service pour vérifier le statut admin
         boolean isAdmin = this.userService.isUserAdmin(userDetails.getUsername());
 
         log.info("User logged in successfully: {}", userDetails.getUsername());
@@ -68,12 +68,15 @@ public class AuthController {
         ));
     }
 
+    
+    
+    
     @PostMapping("/register")
     public ResponseEntity<MessageResponse> registerUser(@Valid @RequestBody SignupRequest signUpRequest) {
         log.info("Registration attempt for user: {}", signUpRequest.getEmail());
 
         try {
-            // ✅ Appel au Service pour toute la logique métier
+            // Appel au Service pour toute la logique métier
             this.userService.createUser(
                     signUpRequest.getEmail(),
                     signUpRequest.getLastName(),
@@ -86,7 +89,7 @@ public class AuthController {
             return ResponseEntity.ok(new MessageResponse("User registered successfully!"));
 
         } catch (BadRequestException e) {
-            // ✅ Gestion des exceptions métier
+            // Gestion des exceptions métier
             log.warn("Registration failed: {}", e.getMessage());
             return ResponseEntity.badRequest().body(new MessageResponse(e.getMessage()));
         }

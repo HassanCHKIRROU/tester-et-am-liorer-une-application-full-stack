@@ -24,15 +24,21 @@ describe('AuthGuard', () => {
     router = TestBed.inject(Router);
   });
 
+
+
   it('should be created', () => {
     expect(guard).toBeTruthy();
   });
+
+
 
   it('should allow access if user is logged in', () => {
     sessionService.isLogged = true;
     expect(guard.canActivate()).toBe(true);
   });
 
+
+  
   it('should redirect to login if user is not logged in', () => {
     sessionService.isLogged = false;
     const navigateSpy = jest.spyOn(router, 'navigate');
